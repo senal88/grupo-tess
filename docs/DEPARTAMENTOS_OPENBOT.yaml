@@ -1,0 +1,193 @@
+# Mapa canônico dos 37 bots OpenBot organizados por departamentos oficiais do Grupo TESS (AREAS.yaml).
+# Não move nem quebra os paths atuais em glob_00_adapta_plataforma/tools/openbot_bots/bots/.
+# Conecta cada departamento às skills oficiais (senal88/grupo-tess) e aos contextos dinâmicos opcionais (tess-kb-mcp).
+schema: fabrica_bots.departamentos_openbot.v1
+updated_at: "2026-12-23"
+runtime:
+  id: openbot
+  host_alias: senamfo-coolify
+  coolify_uuid: 4iwintmuzya2jrlx6k75pgyf
+  golden_profile: MACOS_GOLDEN.json
+  bots_root: /Users/luiz.sena88/Projects/adapta_plataforma/glob_00_adapta_plataforma/tools/openbot_bots/bots
+  areas_ssot: /Users/luiz.sena88/Projects/adapta_plataforma/glob_00_tess/manifests/AREAS.yaml
+  skills_repo: https://github.com/senal88/grupo-tess.git
+  kb_mcp: tess-kb-mcp
+
+departamentos:
+  - area_id: comercial
+    prefixo: COM
+    nome: Comercial
+    optional_contexts: [ctx:institucional_publico, ctx:canais_sociais, ctx:central_portal]
+    openbot_bots:
+      - comercial-raio-x
+      - gerador-plano-receita
+      - mecanismos-aquisicao
+      - radar-concorrentes
+      - competitor-researcher
+      - pipedrive
+      - tess-atendimento
+      - tess-whatsapp-comercial
+      - whatsapp-orchestrator
+      - whatsapp-inventario
+    skills_tess:
+      - tess-com-radar-concorrentes
+      - tess-com-plano-receita
+      - tess-com-calendario-comercial
+      - tess-com-mecanismos-aquisicao
+      - tess-com-agente-vendas-whatsapp
+      - tess-com-diretor-comercial
+    saneamento_r2_r3:
+      - "Avaliar sobreposição radar-concorrentes vs competitor-researcher"
+      - "Avaliar sobreposição tess-atendimento vs tess-whatsapp-comercial vs whatsapp-orchestrator"
+
+  - area_id: marketing
+    prefixo: MKT
+    nome: Marketing
+    optional_contexts: [ctx:institucional_publico, ctx:canais_sociais]
+    openbot_bots:
+      - engenharia-marketing
+      - maquina-conteudo
+      - raio-x-site
+    skills_tess:
+      - tess-mkt-raio-x-site
+      - tess-mkt-engenharia-marketing
+      - tess-mkt-construtora-ferramentas
+      - tess-mkt-videos-curtos
+      - tess-mkt-motion-video
+      - tess-mkt-carrosseis
+      - tess-mkt-carrosseis-config
+      - tess-mkt-carrosseis-temas
+      - tess-mkt-carrosseis-ganchos
+      - tess-mkt-carrosseis-roteiro
+
+  - area_id: relacionamento_cs
+    prefixo: CS
+    nome: Onboarding, relacionamento e retenção
+    optional_contexts: [ctx:sistemas_erp_contabil, ctx:central_portal]
+    openbot_bots:
+      - onboarding-cs
+      - consultora-experiencia
+    skills_tess:
+      - tess-cs-experiencia-cliente
+
+  - area_id: contabil
+    prefixo: CTB
+    nome: Contábil
+    optional_contexts: [ctx:sistemas_erp_contabil]
+    openbot_bots:
+      - fechamento-contabil
+    skills_tess: []
+
+  - area_id: fiscal_tributario
+    prefixo: FIS
+    nome: Fiscal e tributário
+    optional_contexts: [ctx:institucional_publico, ctx:sistemas_erp_contabil]
+    openbot_bots:
+      - fechamento-fiscal
+      - consulta-reforma
+    skills_tess:
+      - tess-fis-reforma-tributaria
+
+  - area_id: bpo_financeiro
+    prefixo: BPO
+    nome: BPO financeiro
+    optional_contexts: [ctx:sistemas_nibo, ctx:central_portal]
+    openbot_bots:
+      - dre-e-reforma-tributaria
+      - valuation
+      - revisao-valuation
+    skills_tess:
+      - tess-bpo-diretor-financeiro
+      - tess-bpo-dre-gerencial
+    saneamento_r2_r3:
+      - "dre-e-reforma-tributaria cruza BPO e FIS; isolar dados Nibo por client_id"
+
+  - area_id: departamento_pessoal
+    prefixo: DP
+    nome: Departamento pessoal
+    optional_contexts: [ctx:sistemas_erp_contabil, ctx:central_portal]
+    openbot_bots:
+      - folha
+    skills_tess:
+      - tess-dp-gestao-pessoas
+      - tess-dp-transicao-escala-6x1
+
+  - area_id: societario_patrimonio
+    prefixo: SOC
+    nome: Societário e patrimônio
+    optional_contexts: [ctx:institucional_publico, ctx:sistemas_erp_contabil]
+    openbot_bots: []
+    skills_tess: []
+
+  - area_id: educacao_pessoas
+    prefixo: EDU
+    nome: Educação e capacitação
+    optional_contexts: [ctx:institucional_publico]
+    openbot_bots: []
+    skills_tess:
+      - tess-edu-education-marketing
+
+  - area_id: qualidade_compliance
+    prefixo: QLD
+    nome: Qualidade, risco e compliance
+    optional_contexts: [ctx:dev_adapta, ctx:central_portal]
+    openbot_bots:
+      - agente-qualidade
+      - consultor-processos
+      - gestao-documental
+      - guardiao-acesso
+    skills_tess:
+      - tess-qld-processos-chave
+      - tess-qld-agente-qualidade
+
+  - area_id: gestao_indicadores
+    prefixo: GES
+    nome: Gestão, metas e indicadores
+    optional_contexts: [ctx:central_portal, ctx:dev_adapta]
+    openbot_bots:
+      - conselheiro-tess
+      - consultor-modelo-gestao
+      - consultor-assinatura
+      - pmo-projetos
+      - manual-donos
+    skills_tess:
+      - tess-ges-boas-vindas
+      - tess-ges-modelo-negocio
+      - tess-ges-modelo-assinatura
+      - tess-ges-modelo-gestao
+    saneamento_r2_r3:
+      - "manual-donos é legado; substituir por catálogo grupo-tess após validação R7"
+
+  - area_id: tecnologia_dados
+    prefixo: TEC
+    nome: Tecnologia e dados
+    optional_contexts: [ctx:dev_adapta, ctx:ops_infra]
+    openbot_bots:
+      - base-conhecimento
+      - conexao-mcp
+      - expert-servicos-ia
+      - infra-live-verifier
+      - openbot-agent-sync
+      - sql-creator
+    skills_tess:
+      - tess-tec-estrategia-ia
+      - tess-tec-servicos-ia
+      - tess-tec-engenheiro-prompt
+      - tess-tec-eficiencia-ia
+      - tess-tec-construtor-ia
+    saneamento_r2_r3:
+      - "Conectar base-conhecimento e conexao-mcp ao tess-kb-mcp sob demanda"
+
+  - area_id: controladoria_participacoes
+    prefixo: PAR
+    nome: Controladoria das participações
+    optional_contexts: [ctx:central_portal]
+    openbot_bots: []
+    skills_tess: []
+
+  - area_id: financeiro_interno
+    prefixo: FIN
+    nome: Financeiro interno da TESS
+    optional_contexts: [ctx:sistemas_nibo]
+    openbot_bots: []
+    skills_tess: []

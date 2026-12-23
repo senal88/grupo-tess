@@ -24,14 +24,9 @@ create table if not exists tess_kb.documents (
   content_sha256 text not null,
   title          text not null,
   metadata       jsonb not null default '{}'::jsonb,
-  observed_at    timestamptz not null default now(),
-  constraint chk_client_scope check (
-    (espaco_requires_client(context_id) is false) or (client_id is not null and length(trim(client_id)) > 0)
-  )
+  observed_at    timestamptz not null default now()
 );
 
--- Substituir constraint por função simples/determinística de validação via trigger ou check em documents:
-alter table tess_kb.documents drop constraint if exists chk_client_scope;
 create unique index if not exists uq_tess_kb_docs_uri
   on tess_kb.documents (context_id, source_uri, coalesce(client_id, ''));
 create index if not exists idx_tess_kb_docs_scope
@@ -51,10 +46,29 @@ create table if not exists tess_kb.chunks (
 create index if not exists idx_tess_kb_chunks_fts on tess_kb.chunks using gin (fts);
 create index if not exists idx_tess_kb_chunks_doc on tess_kb.chunks (document_id, chunk_index);
 
--- RLS básica: service_role tem acesso total; usuários autenticados filtram por escopo
+-- RLS obrigatória
 alter table tess_kb.contexts enable row level security;
 alter table tess_kb.documents enable row level security;
 alter table tess_kb.chunks enable row level security;
+
+-- Grants mínimos para PostgREST (service_role total; authenticated leitura apenas de contextos não-cliente)
+grant usage on schema tess_kb to service_role, authenticated;
+grant all on all tables in schema tess_kb to service_role;
+grant select on tess_kb.contexts, tess_kb.documents, tess_kb.chunks to authenticated;
+
+do $$
+begin
+  if not exists (select 1 from pg_policies where schemaname = 'tess_kb' and tablename = 'contexts' and policyname = 'tess_kb_contexts_auth_read') then
+    create policy tess_kb_contexts_auth_read on tess_kb.contexts for select to authenticated using (true);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'tess_kb' and tablename = 'documents' and policyname = 'tess_kb_docs_auth_non_client_read') then
+    create policy tess_kb_docs_auth_non_client_read on tess_kb.documents for select to authenticated using (client_id is null);
+  end if;
+  if not exists (select 1 from pg_policies where schemaname = 'tess_kb' and tablename = 'chunks' and policyname = 'tess_kb_chunks_auth_non_client_read') then
+    create policy tess_kb_chunks_auth_non_client_read on tess_kb.chunks for select to authenticated
+      using (exists (select 1 from tess_kb.documents d where d.id = document_id and d.client_id is null));
+  end if;
+end $$;
 
 -- Seed idempotente dos 7 contextos dinâmicos oficiais
 insert into tess_kb.contexts (context_id, espaco, area_id, title, description, source_system, opt_in_default, ttl_seconds)

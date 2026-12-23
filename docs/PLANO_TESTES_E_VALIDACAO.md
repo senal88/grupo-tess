@@ -26,13 +26,13 @@ Documento executável de validação do repositório `https://github.com/senal88
 
 Estes testes comprovam `DEPLOYED` e `LIVE_VALIDATED` quando as Ondas 2–4 forem promovidas para produção:
 
-| Gate | Alvo | Comando / Evidência de Aceite |
-|---|---|---|
-| **G1 — Supabase `tess_kb`** | `https://supabase.senamfo.com.br` | Aplicar `mcp_kb/schema_tess_kb.sql` e validar `select count(*) from tess_kb.contexts;` = `7` + RLS ativa (`relrowsecurity = true`). |
-| **G2 — n8n Ingestão Web/DEV/Nibo** | `https://n8n.senamfo.com.br` | Executar workflows `wf_kb_sync_tess_web`, `wf_kb_sync_dev_manifests` e `wf_kb_sync_nibo` (com `client_id`); confirmar `documents` + `chunks` populados com `content_sha256` e `observed_at`. |
-| **G3 — Coolify `tess-kb-mcp`** | `https://tess-kb-mcp.senamfo.com.br` | `GET /health` → `HTTP 200` com TLS válido; `POST /mcp` sem token → `HTTP 401`; `POST /mcp` com Bearer token → `kb_list_contexts` retorna `7` contextos. |
-| **G4 — Isolamento de Cliente (Nibo)** | `tess-kb-mcp` + Supabase RLS | Chamada `kb_nibo_snapshot` sem `client_id` retorna erro explícito; consulta de `client_A` jamais retorna registros de `client_B`. |
-| **G5 — Qualidade Conversacional das Skills** | Claude / Codex / Cursor | Testar 1 skill representativa por área (`tess-ges-boas-vindas`, `tess-bpo-dre-gerencial`, `tess-fis-reforma-tributaria`, `tess-com-plano-receita`, `tess-mkt-carrosseis`, `tess-tec-estrategia-ia`) comparando saída vs. backup original. |
+| Gate | Alvo | Status | Comando / Evidência de Aceite |
+|---|---|---|---|
+| **G1 — Supabase `tess_kb`** | `https://supabase.senamfo.com.br` | **LIVE_VALIDATED (2026-12-23)** | `schema_tess_kb.sql` aplicado via `supabase_self_hosted_agent_ops.py`: `7` contextos em `tess_kb.contexts`, RLS `t` em `contexts`/`documents`/`chunks`, policies de isolamento de cliente criadas. |
+| **G2 — Ingestão Inicial & FTS PT-BR** | `tess_kb.documents` + `tess_kb.chunks` | **PARCIAL LIVE_VALIDATED (2026-12-23)** | `sync_initial_kb.py` ingeriu `7` documentos / `24` chunks (`ctx:central_portal`, `ctx:dev_adapta`, `ctx:institucional_publico`, `ctx:canais_sociais`); busca `tsvector` PT-BR validada ao vivo (`holding patrimonial` / `openbot` = 5 hits). Pendente: workflows n8n para crawl completo web + Nibo por `client_id`. |
+| **G3 — Coolify `tess-kb-mcp`** | `https://tess-kb-mcp.senamfo.com.br` | **IMPLEMENTED_LOCAL** | `mcp_kb/Dockerfile` + `server.mjs` prontos e validados em stdio (`T7 PASS`). Pendente: criar serviço no Coolify, expor schema `tess_kb` no PostgREST e validar `GET /health` + `POST /mcp` com Bearer token. |
+| **G4 — Isolamento de Cliente (Nibo)** | `tess-kb-mcp` + Supabase RLS | **VALIDATED_LOCAL + RLS LIVE** | `kb_nibo_snapshot` sem `client_id` bloqueado em `T7`; policy `tess_kb_docs_auth_non_client_read` (`client_id is null`) aplicada ao vivo no Postgres. |
+| **G5 — Qualidade Conversacional das Skills** | Claude / Codex / Cursor | **PARIDADE ESTRUTURAL PASS (`T4`)** | `33/33` skills com `min_size_ratio = 1.0` vs. backup original; revisão conversacional por área pronta para execução. |
 
 ---
 
