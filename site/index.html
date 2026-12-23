@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202020">
+  <title>Grupo TESS · Skills e Guia de Instalação no Claude</title>
+  <meta name="description" content="Guia passo a passo para instalar o catálogo de skills do Grupo TESS no seu Claude.">
+  <meta property="og:title" content="Grupo TESS · Skills no Claude">
+  <meta property="og:description" content="Instale o catálogo oficial de skills do Grupo TESS em cinco passos.">
+  <meta property="og:image" content="./brand/og-tess.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./brand/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./brand/favicon-180.png">
+  <link rel="preload" as="image" href="./img/chip-tess.webp">
+  <link rel="stylesheet" href="./estilo.css">
+</head>
+<body>
+  <a class="pular" href="#jornada">Pular para os passos</a>
+
+  <!-- Símbolo geométrico de acento Grupo TESS -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="marca-tess" viewBox="0 0 100 100">
+      <path d="M50 6 C68 24 84 40 84 58 C84 77 69 92 50 92 C31 92 16 77 16 58 C16 40 32 24 50 6 Z"/>
+    </symbol>
+  </svg>
+
+  <header class="cabecalho">
+    <a class="brand-header" data-brand="header" href="./">
+      <img src="./brand/header-light.png" alt="Grupo TESS">
+    </a>
+    <span id="contador" class="contador" aria-live="polite"></span>
+  </header>
+
+  <section class="hero">
+    <p class="marca-dagua" aria-hidden="true">Grupo TESS</p>
+    <div class="hero-texto">
+      <p class="selo"><img src="./brand/folha.png" alt="" aria-hidden="true">Skills oficiais Grupo TESS para Claude</p>
+      <h1 aria-label="A inteligência Grupo TESS no seu Claude."><span class="linha" aria-hidden="true"><span data-texto="A inteligência Grupo TESS">A inteligência Grupo TESS</span></span><span class="linha" aria-hidden="true"><span data-texto="no seu Claude.">no seu Claude.</span></span></h1>
+      <p class="hero-apoio">Cinco passos guiados, cerca de três minutos e nenhuma instalação local no computador.</p>
+      <div class="hero-acoes">
+        <a class="botao botao-principal botao-grande" href="#jornada">Começar a instalação <span class="seta" aria-hidden="true">↓</span></a>
+        <a class="botao botao-vidro botao-grande" href="#skills">Ver as skills</a>
+      </div>
+    </div>
+
+    <div class="chip" aria-hidden="true">
+      <div class="chip-palco">
+        <div class="chip-giro">
+          <img src="./img/chip-tess.webp" alt="" width="1024" height="1024" fetchpriority="high">
+          <span class="pulso" style="--a: 90deg; --d: 0s"></span>
+          <span class="pulso" style="--a: 270deg; --d: 0.4s"></span>
+          <span class="pulso" style="--a: 30deg; --d: 0.8s"></span>
+          <span class="pulso" style="--a: 150deg; --d: 1.2s"></span>
+          <span class="pulso" style="--a: 210deg; --d: 1.6s"></span>
+          <span class="pulso" style="--a: 330deg; --d: 2s"></span>
+          <span class="varredura"></span>
+        </div>
+        <span class="orbita orbita-1"></span><span class="orbita orbita-2"></span><span class="orbita orbita-3"></span>
+        <span class="nucleo"></span>
+        <p class="chip-logo"><img src="./brand/folha.png" alt=""><span>Grupo<br>TESS</span></p>
+      </div>
+      <div class="flutua flutua-1"><strong id="total-skills"></strong><span>skills disponíveis</span></div>
+      <div class="flutua flutua-2"><strong>3 min</strong><span>para instalar</span></div>
+      <div class="flutua flutua-3"><strong>0</strong><span>linhas de código</span></div>
+      <div class="flutua flutua-4"><svg><use href="#marca-tess"/></svg><span>No app e no navegador</span></div>
+    </div>
+  </section>
+
+  <div class="fita" aria-hidden="true">
+    <div id="fita-trilho" class="fita-trilho"></div>
+  </div>
+
+  <div class="area-guia">
+  <section class="instalacao" id="jornada">
+    <header class="secao-topo">
+      <p class="sobretitulo">Instalação guiada</p>
+      <h2>Um passo de cada vez.</h2>
+      <div class="idioma" role="group" aria-label="Idioma do seu Claude">
+        <span>Meu Claude está em</span>
+        <div id="idioma-opcoes" class="idioma-opcoes"></div>
+      </div>
+    </header>
+    <div class="instalacao-corpo">
+      <aside class="painel" aria-label="Seu progresso">
+        <div id="indice-passos" class="trilha-progresso"></div>
+      </aside>
+      <main id="passos-area" class="jornada"></main>
+    </div>
+  </section>
+
+  <section class="vitrine" id="skills" aria-labelledby="skills-titulo">
+    <h2 id="skills-titulo">As skills que entram no seu Claude.</h2>
+    <p class="vitrine-apoio">Depois de instalar, basta conversar normalmente. O Claude identifica o contexto e aciona a skill adequada.</p>
+    <ul id="vitrine-skills" class="vitrine-grade"></ul>
+  </section>
+
+  <section class="ajuda" id="ajuda-area"></section>
+  </div>
+
+  <footer class="rodape">
+    <div class="rodape-topo">
+      <a class="brand-header" href="./">
+        <img src="./brand/header-light.png" alt="Grupo TESS">
+      </a>
+      <a class="brand-badge" data-brand="badge" href="https://tessdigital.com.br" target="_blank" rel="noopener noreferrer">
+        <img src="./brand/badge-light.png" alt="Grupo TESS">
+      </a>
+    </div>
+    <p>Catálogo e padrões visuais versionados em <a href="https://github.com/senal88/grupo-tess" target="_blank" rel="noopener noreferrer">github.com/senal88/grupo-tess</a>. Para remover, basta desativar o plugin nos ajustes do seu Claude.</p>
+    <p>Este guia não coleta dados: o seu progresso fica salvo apenas no seu navegador.</p>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./efeitos.js"></script>
+</body>
+</html>

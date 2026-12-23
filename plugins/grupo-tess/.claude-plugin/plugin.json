@@ -1,0 +1,8 @@
+{
+  "name": "grupo-tess",
+  "description": "Skills oficiais do Grupo TESS alinhadas a AREAS.yaml e integradas sob demanda ao MCP tess-kb",
+  "version": "3.0.0",
+  "author": {
+    "name": "Grupo TESS"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "grupo-tess",
+  "description": "Catálogo oficial de skills do Grupo TESS para uso no Claude e agentes compatíveis",
+  "owner": {
+    "name": "Grupo TESS"
+  },
+  "plugins": [
+    {
+      "name": "grupo-tess",
+      "source": "./plugins/grupo-tess",
+      "description": "Skills oficiais do Grupo TESS organizadas por área (AREAS.yaml) com contextos dinâmicos opcionais via MCP tess-kb"
+    }
+  ]
+}

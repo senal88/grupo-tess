@@ -1,0 +1,113 @@
+{
+  "schema": "tess.kb_sources.v1",
+  "updated_at": "2026-12-23",
+  "backend": {
+    "supabase_url_env": "SUPABASE_URL",
+    "supabase_schema": "tess_kb",
+    "coolify_url": "https://coolify.senamfo.com.br",
+    "n8n_url": "https://n8n.senamfo.com.br",
+    "dev_root": "/Users/luiz.sena88/Projects/adapta_plataforma"
+  },
+  "contexts": [
+    {
+      "context_id": "ctx:institucional_publico",
+      "espaco": "equipe",
+      "area_id": "marketing",
+      "opt_in": true,
+      "sources": [
+        "https://tessdigital.com.br/",
+        "https://tessdigital.com.br/#content",
+        "https://tessdigital.com.br/solucoes/",
+        "https://tessdigital.com.br/bpo-financeiro/",
+        "https://tessdigital.com.br/tess-news/",
+        "https://tessdigital.com.br/tess-class/",
+        "https://tessdigital.com.br/tess-cursos-online/",
+        "https://tessdigital.com.br/simulador-holding-patrimonial/",
+        "https://tessdigital.com.br/simulador-tributacao-medica/",
+        "https://tessdigital.com.br/sobre-nos/",
+        "https://tessdigital.com.br/contato/",
+        "https://tessdigital.com.br/blog-page-2/",
+        "https://tessdigital.com.br/2026/12/07/",
+        "https://tessdigital.com.br/sua-estrutura-ainda-faz-sentido/",
+        "https://tessdigital.com.br/2026/11/30/",
+        "https://tessdigital.com.br/e-se-o-governo-souber-quanto-voce-deve-antes-de-voce/",
+        "https://tessdigital.com.br/2026/11/23/",
+        "https://tessdigital.com.br/a-reforma-tributaria-nao-para-na-porteira/",
+        "https://tessdigital.com.br/1934-2/",
+        "https://tessdigital.com.br/saiba-como-utilizar-o-aplicativo-tess-digital/",
+        "https://tessdigital.com.br/aprenda-a-recuperar-sua-senha-do-aplicativo-gov-br/",
+        "https://tessdigital.com.br/accessibility-statement/"
+      ]
+    },
+    {
+      "context_id": "ctx:canais_sociais",
+      "espaco": "equipe",
+      "area_id": "marketing",
+      "opt_in": true,
+      "sources": [
+        "https://www.instagram.com/tesscontabilidade",
+        "https://br.linkedin.com/company/tess-contabilidade-financas",
+        "http://www.youtube.com/@tessdigital752",
+        "https://maps.app.goo.gl/JDmRJqwHeSRvVB5v7",
+        "https://wa.me/5527988970986"
+      ]
+    },
+    {
+      "context_id": "ctx:central_portal",
+      "espaco": "equipe",
+      "area_id": "gestao_indicadores",
+      "opt_in": true,
+      "sources": [
+        "https://tess.senamfo.com.br/",
+        "/Users/luiz.sena88/Projects/adapta_plataforma/glob_00_tess/manifests/AREAS.yaml",
+        "/Users/luiz.sena88/Projects/adapta_plataforma/glob_00_tess/manifests/PORTFOLIO.yaml",
+        "/Users/luiz.sena88/Projects/adapta_plataforma/glob_00_tess/manifests/presenca_publica.yaml"
+      ]
+    },
+    {
+      "context_id": "ctx:sistemas_nibo",
+      "espaco": "clientes",
+      "area_id": "bpo_financeiro",
+      "opt_in": true,
+      "requires_client_id": true,
+      "sources": [
+        "n8n:webhook/tess-kb-nibo-read",
+        "/Users/luiz.sena88/Projects/adapta_plataforma/skydive"
+      ]
+    },
+    {
+      "context_id": "ctx:sistemas_erp_contabil",
+      "espaco": "sistemas_tess",
+      "area_id": "contabil",
+      "opt_in": true,
+      "read_only": true,
+      "sources": [
+        "https://app.gestta.com.br/#/login/auth?isInitialPage=true",
+        "https://onvio.com.br/"
+      ]
+    },
+    {
+      "context_id": "ctx:dev_adapta",
+      "espaco": "desenvolvimento",
+      "area_id": "tecnologia_dados",
+      "opt_in": true,
+      "sources": [
+        "/Users/luiz.sena88/Projects/adapta_plataforma/glob_00_tess/manifests/AREAS.yaml",
+        "/Users/luiz.sena88/Projects/adapta_plataforma/glob_00_tess/manifests/INTEGRACOES.yaml",
+        "/Users/luiz.sena88/Projects/adapta_plataforma/glob_00_tess/manifests/PROCESSOS.yaml",
+        "/Users/luiz.sena88/Projects/adapta_plataforma/glob_00_tess/manifests/tess_integracoes_hub.yaml"
+      ]
+    },
+    {
+      "context_id": "ctx:ops_infra",
+      "espaco": "desenvolvimento",
+      "area_id": "tecnologia_dados",
+      "opt_in": true,
+      "sources": [
+        "https://coolify.senamfo.com.br",
+        "https://n8n.senamfo.com.br",
+        "https://supabase.senamfo.com.br"
+      ]
+    }
+  ]
+}

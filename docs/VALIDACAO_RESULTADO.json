@@ -1,0 +1,60 @@
+{
+  "schema": "tess.validation_receipt.v1",
+  "generated_at": "2026-12-23T18:24:13.256815+00:00",
+  "overall": "PASS",
+  "passed": 7,
+  "total": 7,
+  "checks": [
+    {
+      "id": "T1",
+      "name": "brand_provenance_sha256",
+      "status": "PASS",
+      "checked": 55,
+      "errors": []
+    },
+    {
+      "id": "T2",
+      "name": "json_manifests_valid",
+      "status": "PASS",
+      "checked": 6,
+      "errors": []
+    },
+    {
+      "id": "T3",
+      "name": "catalog_and_34_skills",
+      "status": "PASS",
+      "skills_count": 34,
+      "gerar_output": "ok: 33 skills (vitrine: 29), versão 3.0.0",
+      "errors": []
+    },
+    {
+      "id": "T4",
+      "name": "parity_vs_original_backup",
+      "status": "PASS",
+      "compared": 33,
+      "min_size_ratio": 1.0,
+      "errors": []
+    },
+    {
+      "id": "T5",
+      "name": "zero_legacy_residues",
+      "status": "PASS",
+      "hits": []
+    },
+    {
+      "id": "T6",
+      "name": "site_assets_and_js_syntax",
+      "status": "PASS",
+      "checked_assets": 18,
+      "checked_js": 7,
+      "errors": []
+    },
+    {
+      "id": "T7",
+      "name": "mcp_kb_stdio_smoke",
+      "status": "PASS",
+      "rpc_checked": 5,
+      "errors": []
+    }
+  ]
+}
