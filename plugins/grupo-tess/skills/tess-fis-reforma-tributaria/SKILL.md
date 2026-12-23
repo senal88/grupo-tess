@@ -93,7 +93,7 @@ Leia `references/metodologia-diagnostico.md` antes de um diagnóstico completo (
 
 ## 5. Montar o Sistema da Reforma (sempre com o script, sempre o mesmo painel)
 
-Onde rodar: o script fica na pasta desta skill (a pasta deste SKILL.md; no Claude, em geral `/mnt/skills/user/consultor-reforma-tributaria-manual/` ou dentro do plugin Grupo TESS). Chame pelo caminho completo e grave o JSON e o painel numa pasta onde dá pra escrever (a de trabalho ou `/mnt/user-data/outputs/`), nunca na pasta da skill. O script acha o template sozinho.
+Onde rodar: o script fica na pasta desta skill (a pasta deste SKILL.md; no Claude, em geral `/mnt/skills/user/tess-fis-reforma-tributaria/` ou dentro do plugin Grupo TESS). Chame pelo caminho completo e grave o JSON e o painel numa pasta onde dá pra escrever (a de trabalho ou `/mnt/user-data/outputs/`), nunca na pasta da skill. O script acha o template sozinho.
 
 1. Escreva o JSON seguindo `references/estrutura-dados.md`, com `tributos.segmento` (chave de `references/segmentos.md`). **Copie um dos exemplos e troque o conteúdo, sem tirar nem inventar campo**: `assets/exemplos/ia-de-donos.json` (serviço B2B no Presumido, com ISS) ou `assets/exemplos/ressalva.json` (varejo B2C no Presumido, com ICMS). Toda seção é obrigatória e tem quantidade e tamanho fixos (tabela "ERRO de FORMATO" em `references/estrutura-dados.md`): é isso que deixa o painel igual pra todo dono.
 2. Rode a conferência e leia os números:

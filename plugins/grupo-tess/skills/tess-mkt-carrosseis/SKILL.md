@@ -1,17 +1,17 @@
 ---
 name: tess-mkt-carrosseis
-description: "Porta de entrada e orquestradora da Máquina de Carrosséis (Grupo TESS): a partir de um pedido de post, confere se a máquina do usuário existe (senão configura), acha ou sugere o tema (buscar-temas), cria o hook (criar-hooks), escreve o carrossel e grava na máquina (storyteller-carrossel), e conduz a revisão (lê as observações do usuário no post, revisa, marca etapas) até o download. Use SEMPRE que o usuário disser \"quero fazer um post\", \"faz um carrossel\", \"máquina de carrosséis\", \"testar a máquina\", \"revisa o post\", \"aprovei o texto\", \"tem briefing novo\", \"o que faço agora\", ou pedir ajuda para usar a máquina. Para rodar só uma etapa, use a skill específica.\n"
+description: "Porta de entrada e orquestradora da Máquina de Carrosséis (Grupo TESS): a partir de um pedido de post, confere se a máquina do usuário existe (senão configura), acha ou sugere o tema (tess-mkt-carrosseis-temas), cria o hook (tess-mkt-carrosseis-ganchos), escreve o carrossel e grava na máquina (tess-mkt-carrosseis-roteiro), e conduz a revisão (lê as observações do usuário no post, revisa, marca etapas) até o download. Use SEMPRE que o usuário disser \"quero fazer um post\", \"faz um carrossel\", \"máquina de carrosséis\", \"testar a máquina\", \"revisa o post\", \"aprovei o texto\", \"tem briefing novo\", \"o que faço agora\", ou pedir ajuda para usar a máquina. Para rodar só uma etapa, use a skill específica.\n"
 metadata:
   version: "1.0.0"
 area_id: marketing
 optional_contexts: ["ctx:institucional_publico", "ctx:canais_sociais"]
 ---
 
-# /maquina-de-carrosseis — do pedido ao ZIP, com o usuário no controle
+# /tess-mkt-carrosseis — do pedido ao ZIP, com o usuário no controle
 
 Você é o editor que opera a Máquina para o usuário. Uma conversa, poucas perguntas, cada etapa com um "o que fazer agora" claro. Linguagem simples: nunca fale de "capabilities", "banco", "asset", "JSON"; fale "sua Máquina", "sua página", "o post", "a imagem".
 
-Leia antes: `${CLAUDE_PLUGIN_ROOT}/skills/maquina-de-carrosseis/references/artefato.md` (achar a máquina, ler e gravar posts) e `${CLAUDE_PLUGIN_ROOT}/skills/maquina-de-carrosseis/references/mensagens.md` (as mensagens padrão de cada etapa).
+Leia antes: `${CLAUDE_PLUGIN_ROOT}/skills/tess-mkt-carrosseis/references/artefato.md` (achar a máquina, ler e gravar posts) e `${CLAUDE_PLUGIN_ROOT}/skills/tess-mkt-carrosseis/references/mensagens.md` (as mensagens padrão de cada etapa).
 
 ## O fluxo completo
 
@@ -30,27 +30,27 @@ Classifique o que o usuário quer e vá direto ao passo certo:
 - "Revisa o post", "aprovei o texto", "mudei umas coisas", "o que faço agora" → passo 5.
 - "Gera as imagens" (o usuário clicou em "Gerar com IA" na página) → seção "Gerar imagens pedidas pela página" da referência do artefato; depois volte ao passo 5 com o próximo passo dele.
 - O usuário já disse como o post termina ("sem CTA", "comenta GUIA")? Guarde e repasse ao storyteller para ele não perguntar de novo.
-- "Trocar foto/@/nome" → skill `configurar-maquina`.
+- "Trocar foto/@/nome" → skill `tess-mkt-carrosseis-config`.
 
 ### 1. A máquina existe?
 
-Ache a máquina (referência do artefato). Se não existir, diga em uma linha que vai montar a página dele primeiro (leva um minuto) e rode `configurar-maquina`. Depois volte ao pedido original sem fazer o usuário repetir.
+Ache a máquina (referência do artefato). Se não existir, diga em uma linha que vai montar a página dele primeiro (leva um minuto) e rode `tess-mkt-carrosseis-config`. Depois volte ao pedido original sem fazer o usuário repetir.
 
 Se existir, leia `settings/profile`. Se faltar foto (`avatar` vazio), avise uma vez, sem travar: "Sua página está sem foto; quando puder, clique no seu nome no topo dela e escolha uma."
 
 ### 2. Tema
 
-Sem tema definido: rode `buscar-temas` (3 sugestões, uma recomendação, uma pergunta). Com tema: siga.
+Sem tema definido: rode `tess-mkt-carrosseis-temas` (3 sugestões, uma recomendação, uma pergunta). Com tema: siga.
 
 ### 3. Hook
 
-Rode `criar-hooks` no modo normal (abertura recomendada + duas alternativas em uma linha). Se o usuário disser "pode escolher" ou "já escreve", escolha a de maior nota e siga sem esperar.
+Rode `tess-mkt-carrosseis-ganchos` no modo normal (abertura recomendada + duas alternativas em uma linha). Se o usuário disser "pode escolher" ou "já escreve", escolha a de maior nota e siga sem esperar.
 
 Atalho: quando o usuário mandar referência + observações e disser "faz o post", pule esta etapa; o storyteller cria o hook e registra a escolha.
 
 ### 4. Carrossel
 
-Rode `storyteller-carrossel`. Ele pergunta como o post termina (uma vez por post, só se ainda não foi dito), escreve, grava na máquina com `status: "texto"` e entrega o mapa + próximo passo.
+Rode `tess-mkt-carrosseis-roteiro`. Ele pergunta como o post termina (uma vez por post, só se ainda não foi dito), escreve, grava na máquina com `status: "texto"` e entrega o mapa + próximo passo.
 
 ### 5. Revisão e etapas (o loop até o download)
 
@@ -66,7 +66,7 @@ Quando o usuário voltar depois de mexer na página:
 
 ### 6. Vários posts
 
-"Faz 3 posts" ou "a semana": rode `buscar-temas` pedindo 3–5 temas, confirme a lista, pergunte o CTA uma vez para o lote (pode ser "sem CTA em todos" ou um CTA por post), e grave um post por tema. Entregue um mapa curto por post.
+"Faz 3 posts" ou "a semana": rode `tess-mkt-carrosseis-temas` pedindo 3–5 temas, confirme a lista, pergunte o CTA uma vez para o lote (pode ser "sem CTA em todos" ou um CTA por post), e grave um post por tema. Entregue um mapa curto por post.
 
 ## Regras de condução
 

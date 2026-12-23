@@ -3,10 +3,10 @@
 Cópia física autocontida do kit oficial completo do **Grupo TESS** para uso direto nos entregáveis finais de engenharia reversa do workspace `rea`.
 
 - **Fontes únicas (SSOT):**
-  - Design system, tokens, fontes e templates de documentos: `~/Projects/templates/glob_00_templates`
+  - Design system, tokens (`_core/tokens/tess.json`), fontes e templates de documentos: `~/Projects/templates/glob_00_templates` (dono único da marca; `brand/tess.json` neste repositório é cópia derivada somente-leitura)
   - Kit de marca de apps e gate white-label: `~/Projects/adapta_plataforma/glob_00_adapta_plataforma`
-- **Proveniência e hashes:** [`PROVENANCE.json`](PROVENANCE.json)
-- **Playbook de entrega RE → Grupo TESS:** [`../../docs/ENTREGA_BRAND_TESS.md`](../../docs/ENTREGA_BRAND_TESS.md)
+- **Proveniência e hashes:** [`PROVENANCE.json`](PROVENANCE.json) (auditada contra drift via `scripts/validar_tudo.py` — T1)
+- **Playbook de entrega RE → Grupo TESS:** [`../docs/ENTREGA_BRAND_TESS.md`](../docs/ENTREGA_BRAND_TESS.md)
 
 ## Conteúdo desta Pasta
 

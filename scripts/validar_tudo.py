@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Bateria automatizada de testes e comprovação de validade do repositório Grupo TESS.
-Executa T1..T7 e grava recibo em docs/VALIDACAO_RESULTADO.json."""
+Executa T1..T8 e grava recibo em docs/VALIDACAO_RESULTADO.json."""
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -205,25 +206,96 @@ def test_t7_mcp_smoke() -> dict:
         json.dumps({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "kb_list_contexts", "arguments": {}}}),
         json.dumps({"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "kb_nibo_snapshot", "arguments": {}}}),
         json.dumps({"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "kb_ops_health", "arguments": {}}}),
+        json.dumps({"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "kb_search", "arguments": {"query": "reforma tributaria", "top_k": 3}}}),
+        json.dumps({"jsonrpc": "2.0", "id": 7, "method": "tools/call", "params": {"name": "kb_search", "arguments": {"query": "nibo", "espaco": "clientes"}}}),
     ]) + "\n"
     proc = subprocess.run(["node", str(ROOT / "mcp_kb" / "server.mjs")], input=payload, capture_output=True, text=True, timeout=15)
     errors = []
     if proc.returncode != 0:
         errors.append(f"mcp exit {proc.returncode}: {proc.stderr}")
     lines = [json.loads(l) for l in proc.stdout.strip().splitlines() if l.strip()]
-    if len(lines) != 5:
-        errors.append(f"expected 5 RPC responses, got {len(lines)}")
+    if len(lines) != 7:
+        errors.append(f"expected 7 RPC responses, got {len(lines)}")
     else:
         if lines[0].get("result", {}).get("serverInfo", {}).get("name") != "tess-kb-mcp":
             errors.append("bad serverInfo")
-        if len(lines[1].get("result", {}).get("tools", [])) != 6:
-            errors.append("expected 6 MCP tools")
+        tools = lines[1].get("result", {}).get("tools", [])
+        tool_names = [t.get("name") for t in tools]
+        if len(tools) != 7 or "kb_search" not in tool_names:
+            errors.append(f"expected 7 MCP tools including kb_search, got {tool_names}")
         ctx_text = lines[2]["result"]["content"][0]["text"]
         if len(ctx_text) > 2048 or len(json.loads(ctx_text)["contexts"]) != 7:
             errors.append("kb_list_contexts size/count out of contract")
         if not lines[3]["result"].get("isError"):
             errors.append("kb_nibo_snapshot failed to block missing client_id")
-    return {"id": "T7", "name": "mcp_kb_stdio_smoke", "status": "PASS" if not errors else "FAIL", "rpc_checked": len(lines), "errors": errors}
+        if lines[5]["result"].get("isError"):
+            errors.append(f"kb_search failed: {lines[5]['result']}")
+        if not lines[6]["result"].get("isError"):
+            errors.append("kb_search failed to block espaco=clientes without client_id")
+
+    # Fail-closed check: --http without TESS_KB_MCP_TOKEN MUST refuse to start
+    env_no_tok = {k: v for k, v in os.environ.items() if k != "TESS_KB_MCP_TOKEN"}
+    env_no_tok["TESS_KB_MCP_TOKEN"] = ""
+    http_proc = subprocess.run(
+        ["node", str(ROOT / "mcp_kb" / "server.mjs"), "--http", "--port", "18787"],
+        env=env_no_tok,
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    fail_closed_ok = http_proc.returncode != 0 and "TESS_KB_MCP_TOKEN" in http_proc.stderr
+    if not fail_closed_ok:
+        errors.append(f"HTTP fail-closed check failed: rc={http_proc.returncode} stderr={http_proc.stderr.strip()}")
+
+    return {
+        "id": "T7",
+        "name": "mcp_kb_stdio_and_http_fail_closed",
+        "status": "PASS" if not errors else "FAIL",
+        "rpc_checked": len(lines),
+        "http_fail_closed": fail_closed_ok,
+        "errors": errors,
+    }
+
+
+def test_t8_zero_broken_skill_refs() -> dict:
+    skills_dir = ROOT / "plugins" / "grupo-tess" / "skills"
+    cat = json.loads((ROOT / "catalogo.json").read_text(encoding="utf-8"))
+    skills_cat = cat.get("skills", [])
+    vitrine_count = sum(1 for s in skills_cat if s.get("vitrine", True))
+    skill_dirs = sorted(d for d in skills_dir.iterdir() if d.is_dir() and (d / "SKILL.md").is_file())
+
+    errors = []
+    if len(skill_dirs) != 34 or len(skills_cat) != 33 or vitrine_count != 29:
+        errors.append(f"count mismatch: dirs={len(skill_dirs)} cat={len(skills_cat)} vitrine={vitrine_count} (expected 34/33/29)")
+
+    ref_re = re.compile(r"(?:[a-zA-Z0-9_./<>-]*?)(references|assets|scripts)/([a-zA-Z0-9_./<>-]+)")
+    legacy_ids = [k for k in OLD_TO_NEW.keys() if k != "boas-vindas"]
+    legacy_re = re.compile(r"(?<![a-z0-9-])(" + "|".join(re.escape(k) for k in legacy_ids) + r")(?![a-z0-9.-])")
+    checked_refs = 0
+
+    for sd in skill_dirs:
+        text = (sd / "SKILL.md").read_text(encoding="utf-8")
+        m_leg = legacy_re.search(text)
+        if m_leg:
+            errors.append(f"{sd.name}/SKILL.md contains legacy skill id '{m_leg.group(1)}'")
+        for m in ref_re.finditer(text):
+            full_match = m.group(0)
+            rel_path = f"{m.group(1)}/{m.group(2)}".rstrip(".,:;)`'\"")
+            if "<" in full_match or "{" in full_match or full_match.startswith("projects/"):
+                continue
+            checked_refs += 1
+            target = sd / rel_path
+            if not target.exists():
+                errors.append(f"{sd.name}/SKILL.md broken ref: {rel_path}")
+
+    return {
+        "id": "T8",
+        "name": "zero_broken_skill_refs",
+        "status": "PASS" if not errors else "FAIL",
+        "counts": {"dirs": len(skill_dirs), "catalogo": len(skills_cat), "vitrine": vitrine_count},
+        "checked_refs": checked_refs,
+        "errors": errors,
+    }
 
 
 def main():
@@ -235,6 +307,7 @@ def main():
         test_t5_zero_residues(),
         test_t6_site_assets_and_js(),
         test_t7_mcp_smoke(),
+        test_t8_zero_broken_skill_refs(),
     ]
     failed = [r for r in results if r["status"] == "FAIL"]
     report = {

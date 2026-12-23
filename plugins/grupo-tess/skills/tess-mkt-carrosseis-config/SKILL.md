@@ -7,11 +7,11 @@ area_id: marketing
 optional_contexts: ["ctx:canais_sociais"]
 ---
 
-# /configurar-maquina — o setup de uma vez só
+# /tess-mkt-carrosseis-config — o setup de uma vez só
 
 A Máquina é plug and play: o usuário responde poucas perguntas UMA vez, a página dele é publicada com foto, nome e @, e a partir daí todo post sai pronto nela. Fale como alguém montando a mesa de trabalho do usuário: curto, claro, sem jargão técnico (nunca diga "capability", "db", "asset", "JSON"; diga "sua página", "sua máquina", "sua foto").
 
-Leia antes: `${CLAUDE_PLUGIN_ROOT}/skills/maquina-de-carrosseis/references/artefato.md` (como publicar, gravar o perfil e subir a foto).
+Leia antes: `${CLAUDE_PLUGIN_ROOT}/skills/tess-mkt-carrosseis/references/artefato.md` (como publicar, gravar o perfil e subir a foto).
 
 ## 1. Antes de perguntar, cheque o que já existe
 
@@ -35,7 +35,7 @@ Regras: nunca invente resposta pelo usuário; se ele disser "tanto faz" no tom, 
 
 ## 3. Publique a máquina
 
-Siga "Publicar a máquina pela primeira vez" na referência: copie o template `${CLAUDE_PLUGIN_ROOT}/skills/configurar-maquina/assets/maquina-de-carrosseis.html`, publique com `Artifact` e as capabilities indicadas, e guarde a URL.
+Siga "Publicar a máquina pela primeira vez" na referência: copie o template `${CLAUDE_PLUGIN_ROOT}/skills/tess-mkt-carrosseis-config/assets/maquina-de-carrosseis.html`, publique com `Artifact` e as capabilities indicadas, e guarde a URL.
 
 Se a ferramenta `Artifact` não existir nesta conversa, não publique: grave o perfil na memória ou no Projeto, se houver, e diga só: "Sua página eu monto quando você falar 'configurar a máquina' no Claude do computador; o perfil já está guardado."
 
@@ -45,7 +45,7 @@ Crie (ou altere, com `if_version`) o documento `settings/profile` com `name`, `h
 
 ## 5. Guarde onde achar a máquina depois
 
-- Com Projeto conectado: `project_write` em `maquina-de-carrosseis/maquina.md` com a URL e o bloco de perfil abaixo.
+- Com Projeto conectado: `project_write` em `tess-mkt-carrosseis/maquina.md` com a URL e o bloco de perfil abaixo.
 - Com memória disponível: registre "Máquina de Carrosséis do usuário: <URL>".
 - Sem nenhum dos dois: diga ao usuário para salvar o link da página (ele também acha pela galeria de artefatos, pelo nome "Máquina de Carrosséis").
 

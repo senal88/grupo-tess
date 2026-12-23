@@ -6,7 +6,7 @@ area_id: marketing
 optional_contexts: ["ctx:canais_sociais", "ctx:dev_adapta"]
 ---
 
-# motion-video
+# tess-mkt-motion-video
 
 ## Antes de tudo: confira onde você está
 Esta skill precisa de terminal, de acesso a arquivos e de instalar programas no computador (Node.js, FFmpeg, Python). Se você estiver no chat do app do Claude (web, desktop ou celular), sem terminal e sem a pasta do projeto aberta, **não comece**: diga ao usuário, em uma ou duas frases, que vídeo em motion só funciona no Claude Code no computador, que ele pode instalar o Claude Code no computador e fazer o mesmo pedido por lá, e pare. Não tente simular o vídeo, gerar código para ele rodar sozinho nem prometer um arquivo de vídeo.

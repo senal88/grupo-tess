@@ -213,3 +213,26 @@ O servidor `tess-kb-mcp` roda em dois modos usando o mesmo código:
 ### Onda 4 — Integração Gestta / ONVIO (Leitura) & Governança Contínua
 1. Conectar leitura governada de Gestta e ONVIO via n8n (sempre `read-only`, credenciais fora do Git).
 2. Integrar verificação de saúde no `make -C glob_00_tess validate` e atualizar `PORTFOLIO.yaml` + `INTEGRACOES.yaml`.
+
+---
+
+## 7. Revisão V01 (2026-12-23) — Correções e Regras Inegociáveis Incorporadas
+
+Incorporado a partir da Revisão Integrada V01 (Codex) e do parecer técnico da auditoria do sistema vivo (Claude Code):
+
+1. **Skills (`plugins/grupo-tess/skills/`) — Integridade e Contagens 34 / 33 / 29:**
+   - Corrigir referências de path quebradas (`references/artefato.md` via `compartilhado/artefato.md` nas 4 sub-skills de `tess-mkt-carrosseis-*`; `assets/web/` em `tess-mkt-motion-video`) e atualizar referências cruzadas de IDs legados citados no corpo dos `SKILL.md` para os novos IDs `tess-*` (preservando prosa comum).
+   - Explicitar em `README.md` e `catalogo.json`: `34` pastas = `33` skills no catálogo + `1` skill gerada `tess-ges-boas-vindas`; `29` na vitrine = `33` − `4` sub-skills internas (`vitrine: false`).
+   - Adicionar **T8 (`zero_broken_skill_refs`)** em `scripts/validar_tudo.py`.
+2. **MCP `tess-kb-mcp` (`mcp_kb/server.mjs`) — `kb_search` e Auth Fail-Closed:**
+   - Implementar a tool **`kb_search(query, contexts[], espaco?, area_id?, client_id?, top_k=6, max_chars=4000)`** com busca FTS PT-BR + filtros e limites rígidos.
+   - Modo `--http` **fail-closed**: recusar subir (`exit 1`) sem `TESS_KB_MCP_TOKEN` definido; exigir Bearer token + escopo de identidade (`area_id` / `papel`).
+3. **Supabase `tess_kb` — Dois Ajustes Obrigatórios de Governança:**
+   - **Proibido maquiar datas:** nunca atualizar `observed_at` apenas para remover status "vencido"; a data só muda como consequência de revisão ou re-sincronização real do conteúdo.
+   - **Migration oficial + Vetores:** aplicar RLS diferenciada por `area_id` e `papel` (mantendo isolamento `client_id is null` para leitura não-cliente) exclusivamente pela ferramenta oficial **`supabase_self_hosted_agent_ops.py migrate`** (nunca SQL ad-hoc), aproveitando a mesma trilha para gerar e persistir os **vetores `vector(1536)` dos 24 chunks** existentes (`text-embedding-3-small`, readback `count(embedding) = 24`).
+4. **Produtos — SSOT Único em `tess_fabrica.produto`:**
+   - Preservar e popular a tabela já existente **`tess_fabrica.produto`** (com documento, evidência, portões e oportunidade — atualmente 0 linhas). **Descartada** qualquer proposta de criar schema paralelo `tess_produtos`.
+5. **Governança da Marca (`brand/tess.json`):**
+   - O dono único (SSOT) da marca é `~/Projects/templates/glob_00_templates/_core/tokens/tess.json`. A pasta `brand/` em `senal88/grupo-tess` é cópia derivada somente-leitura, auditada contra drift por SHA-256 em `validar_tudo.py` (T1).
+6. **Regra de Commit em `senal88/grupo-tess`:**
+   - Novo commit limpo por cima de `a8c9c00` em `main`, sem reescrever histórico e **sem assinatura de IA**.

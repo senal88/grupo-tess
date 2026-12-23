@@ -108,7 +108,7 @@ turno): o que a escada promete tem que aparecer na grade.
 ### Etapa 4 — Montar o Sistema da 6x1 (sempre com o script)
 
 Onde rodar: o script fica na pasta desta skill (a pasta onde está este SKILL.md; no Claude, em geral
-`/mnt/skills/user/consultora-fim-escala-6x1/`). Chame o script pelo caminho completo e grave o JSON e os
+`/mnt/skills/user/tess-dp-transicao-escala-6x1/`). Chame o script pelo caminho completo e grave o JSON e os
 arquivos gerados numa pasta onde dá pra escrever (a de trabalho ou `/mnt/user-data/outputs/`), nunca na
 pasta da skill, que pode ser só de leitura. O script acha o template e os exemplos sozinho.
 

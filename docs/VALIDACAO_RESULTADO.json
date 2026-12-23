@@ -1,9 +1,9 @@
 {
   "schema": "tess.validation_receipt.v1",
-  "generated_at": "2026-12-23T18:45:06.660184+00:00",
+  "generated_at": "2026-12-23T22:24:17.835200+00:00",
   "overall": "PASS",
-  "passed": 7,
-  "total": 7,
+  "passed": 8,
+  "total": 8,
   "checks": [
     {
       "id": "T1",
@@ -51,9 +51,22 @@
     },
     {
       "id": "T7",
-      "name": "mcp_kb_stdio_smoke",
+      "name": "mcp_kb_stdio_and_http_fail_closed",
       "status": "PASS",
-      "rpc_checked": 5,
+      "rpc_checked": 7,
+      "http_fail_closed": true,
+      "errors": []
+    },
+    {
+      "id": "T8",
+      "name": "zero_broken_skill_refs",
+      "status": "PASS",
+      "counts": {
+        "dirs": 34,
+        "catalogo": 33,
+        "vitrine": 29
+      },
+      "checked_refs": 231,
       "errors": []
     }
   ]

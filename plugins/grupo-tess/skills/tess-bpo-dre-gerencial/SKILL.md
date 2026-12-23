@@ -20,7 +20,7 @@ Um painel na identidade do Grupo TESS, com duas páginas:
 
 ## Leia antes de começar
 
-Todos os caminhos abaixo (`references/`, `assets/`, `scripts/`) são relativos à pasta desta skill. Em plugin, ela fica em `${CLAUDE_PLUGIN_ROOT}/skills/dre-de-donos/`.
+Todos os caminhos abaixo (`references/`, `assets/`, `scripts/`) são relativos à pasta desta skill. Em plugin, ela fica em `${CLAUDE_PLUGIN_ROOT}/skills/tess-bpo-dre-gerencial/`.
 
 Leia inteiros, nesta ordem, antes da primeira mensagem:
 

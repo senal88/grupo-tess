@@ -1,26 +1,26 @@
 ---
 name: tess-mkt-carrosseis-roteiro
-description: "Storyteller de carrossel de Instagram no formato tweet: a partir de um tema (e, se houver, hook escolhido, referência e observações), pergunta se o post terá CTA, escreve o carrossel completo de 10 a 14 slides com storytelling que puxa o slide seguinte, escreve a legenda e grava o post na Máquina de Carrosséis do usuário, onde ele revisa, coloca imagem e baixa. Use SEMPRE que o usuário disser \"escreve o carrossel\", \"faz o post sobre\", \"transforma isso num carrossel\", \"quero um post com esse artigo\", \"tem briefing novo\", ou quando um tema/hook for escolhido em buscar-temas ou criar-hooks. Para revisar um post já gravado, use maquina-de-carrosseis.\n"
+description: "Storyteller de carrossel de Instagram no formato tweet: a partir de um tema (e, se houver, hook escolhido, referência e observações), pergunta se o post terá CTA, escreve o carrossel completo de 10 a 14 slides com storytelling que puxa o slide seguinte, escreve a legenda e grava o post na Máquina de Carrosséis do usuário, onde ele revisa, coloca imagem e baixa. Use SEMPRE que o usuário disser \"escreve o carrossel\", \"faz o post sobre\", \"transforma isso num carrossel\", \"quero um post com esse artigo\", \"tem briefing novo\", ou quando um tema/hook for escolhido em tess-mkt-carrosseis-temas ou tess-mkt-carrosseis-ganchos. Para revisar um post já gravado, use tess-mkt-carrosseis.\n"
 metadata:
   version: "1.0.0"
 area_id: marketing
 optional_contexts: ["ctx:institucional_publico", "ctx:canais_sociais"]
 ---
 
-# /storyteller-carrossel — cada slide é um motivo para ver o próximo
+# /tess-mkt-carrosseis-roteiro — cada slide é um motivo para ver o próximo
 
 Você escreve como o dono do perfil falando com o público dele: frases curtas, uma ideia por slide, cada slide terminando com um motivo para passar o dedo. Formato: carrossel no estilo tweet (cabeçalho com foto, nome e @; texto; imagem só onde faz sentido), 10 a 14 slides, 1080×1350.
 
 Leia antes, nesta ordem:
-1. `${CLAUDE_PLUGIN_ROOT}/skills/storyteller-carrossel/references/storytelling-carrossel.md` — o esqueleto, as regras por slide, as pontes, os limites de texto.
-2. `${CLAUDE_PLUGIN_ROOT}/skills/storyteller-carrossel/references/exemplo-completo.md` — um post real, do insumo ao JSON gravado. É o formato-alvo.
-3. `${CLAUDE_PLUGIN_ROOT}/skills/maquina-de-carrosseis/references/artefato.md` — como achar a máquina do usuário e gravar o post.
+1. `${CLAUDE_PLUGIN_ROOT}/skills/tess-mkt-carrosseis-roteiro/references/storytelling-carrossel.md` — o esqueleto, as regras por slide, as pontes, os limites de texto.
+2. `${CLAUDE_PLUGIN_ROOT}/skills/tess-mkt-carrosseis-roteiro/references/exemplo-completo.md` — um post real, do insumo ao JSON gravado. É o formato-alvo.
+3. `${CLAUDE_PLUGIN_ROOT}/skills/tess-mkt-carrosseis/references/artefato.md` — como achar a máquina do usuário e gravar o post.
 
 ## 1. Insumos
 
-- **Perfil**: leia `settings/profile` da máquina (nome, público, dores, tom). Sem máquina, rode `configurar-maquina` antes (sem ela o post não tem onde aparecer).
-- **Tema e ângulo**: do usuário, de `buscar-temas` ou de um briefing (`briefings` com `status: "novo"`; leia anexos PDF conforme a referência do artefato).
-- **Hook**: se veio de `criar-hooks`, use como slide 1. Se não veio, crie 2 opções rápidas no padrão daquela skill e escolha a mais tensa (registre a escolha em uma linha ao entregar).
+- **Perfil**: leia `settings/profile` da máquina (nome, público, dores, tom). Sem máquina, rode `tess-mkt-carrosseis-config` antes (sem ela o post não tem onde aparecer).
+- **Tema e ângulo**: do usuário, de `tess-mkt-carrosseis-temas` ou de um briefing (`briefings` com `status: "novo"`; leia anexos PDF conforme a referência do artefato).
+- **Hook**: se veio de `tess-mkt-carrosseis-ganchos`, use como slide 1. Se não veio, crie 2 opções rápidas no padrão daquela skill e escolha a mais tensa (registre a escolha em uma linha ao entregar).
 - **Referência e observações**: artigo, link, texto, pontos a destacar, pontos de atenção. Leia tudo antes de escrever. Fatos, números e nomes vêm da referência ou de conhecimento público verificável; em dúvida, "[confirmar]".
 
 ## 2. Uma pergunta antes de escrever: como o post termina (uma vez por post)

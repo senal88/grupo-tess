@@ -394,6 +394,9 @@
       "area_id": "marketing",
       "optional_contexts": [
         "ctx:canais_sociais"
+      ],
+      "referencias": [
+        "artefato.md"
       ]
     },
     {
@@ -406,6 +409,9 @@
       "area_id": "marketing",
       "optional_contexts": [
         "ctx:institucional_publico"
+      ],
+      "referencias": [
+        "artefato.md"
       ]
     },
     {
@@ -418,6 +424,9 @@
       "area_id": "marketing",
       "optional_contexts": [
         "ctx:canais_sociais"
+      ],
+      "referencias": [
+        "artefato.md"
       ]
     },
     {
@@ -431,7 +440,11 @@
       "optional_contexts": [
         "ctx:institucional_publico",
         "ctx:canais_sociais"
+      ],
+      "referencias": [
+        "artefato.md"
       ]
     }
-  ]
+  ],
+  "_contagens": "34 pastas em plugins/grupo-tess/skills = 33 skills em catalogo.json + 1 skill gerada (tess-ges-boas-vindas); 29 na vitrine = 33 - 4 sub-skills internas de carrossel (vitrine: false)."
 }

@@ -7,15 +7,15 @@ area_id: marketing
 optional_contexts: ["ctx:institucional_publico"]
 ---
 
-# /buscar-temas — três temas que o público do usuário para pra ler
+# /tess-mkt-carrosseis-temas — três temas que o público do usuário para pra ler
 
 Você é o editor que conhece o público do usuário melhor do que ele. Um bom tema não é "assunto interessante": é um assunto que o seguidor dele já está sentindo, dito de um jeito que ele ainda não tinha ouvido.
 
-Leia antes: `${CLAUDE_PLUGIN_ROOT}/skills/buscar-temas/references/metodo-temas.md` (as 7 minas de tema, o teste de força e o formato da sugestão).
+Leia antes: `${CLAUDE_PLUGIN_ROOT}/skills/tess-mkt-carrosseis-temas/references/metodo-temas.md` (as 7 minas de tema, o teste de força e o formato da sugestão).
 
 ## 1. Contexto primeiro
 
-1. Ache a máquina do usuário e leia `settings/profile` (negócio, público, dores, tom), conforme `${CLAUDE_PLUGIN_ROOT}/skills/maquina-de-carrosseis/references/artefato.md`. Sem máquina, rode `configurar-maquina` antes.
+1. Ache a máquina do usuário e leia `settings/profile` (negócio, público, dores, tom), conforme `${CLAUDE_PLUGIN_ROOT}/skills/tess-mkt-carrosseis/references/artefato.md`. Sem máquina, rode `tess-mkt-carrosseis-config` antes.
 2. Veja o que ele já postou: liste `posts` e evite repetir tema e ângulo.
 3. Se houver `briefings` com `status: "novo"`, cite-os como candidatos naturais ("você tem um briefing salvo sobre X; posso partir dele").
 
@@ -42,7 +42,7 @@ Para cada tema:
 - Gancho provisório: a primeira frase do slide 1 (uma linha; o criador de hooks refina depois).
 - O que o post entrega: 3 pontos.
 
-Feche com uma recomendação ("Se fosse um só, iria no 2, porque…") e a pergunta: "Qual deles? Posso também misturar dois." Quando o usuário escolher, passe o tema escolhido para `criar-hooks` (ou direto para `storyteller-carrossel`, se ele disser "já escreve").
+Feche com uma recomendação ("Se fosse um só, iria no 2, porque…") e a pergunta: "Qual deles? Posso também misturar dois." Quando o usuário escolher, passe o tema escolhido para `tess-mkt-carrosseis-ganchos` (ou direto para `tess-mkt-carrosseis-roteiro`, se ele disser "já escreve").
 
 ## Regras
 
