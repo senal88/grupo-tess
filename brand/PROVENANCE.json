@@ -1,0 +1,403 @@
+{
+  "schema": "rea.brand_tess_provenance.v1",
+  "brand": "tess",
+  "mode": "physical_copy",
+  "synced_at": "2026-12-23T14:38:35.720Z",
+  "sources": {
+    "glob_00_templates": {
+      "commit": "afae2409261a6da6957c66697dac9e9c14cd4043"
+    },
+    "glob_00_adapta_plataforma": {
+      "commit": "34493a91e6768df1dbb53a8398a1059693d86a9c"
+    }
+  },
+  "file_count": 55,
+  "total_bytes": 1262443,
+  "files": [
+    {
+      "path": "APP_BRAND.yaml",
+      "source": "glob_00_adapta_plataforma",
+      "source_path": "manifests/APP_BRAND.yaml",
+      "bytes": 2412,
+      "sha256": "07edbc97561462bc01bb635102cc71e83ecbaddd8108da22d262d17d2391260f"
+    },
+    {
+      "path": "app-kit/badge-dark.png",
+      "source": "glob_00_adapta_plataforma",
+      "source_path": "brand/tess/badge-dark.png",
+      "bytes": 7385,
+      "sha256": "979871d8eaaf6c63e80df2c34ec58a8dc43569cd47fe2325bd87e1393f83622e"
+    },
+    {
+      "path": "app-kit/badge-light.png",
+      "source": "glob_00_adapta_plataforma",
+      "source_path": "brand/tess/badge-light.png",
+      "bytes": 7391,
+      "sha256": "d67bfdaf278eb37a3e64c3d1e68bf4412754f8e1a6ccf08666e5b9141d661a92"
+    },
+    {
+      "path": "app-kit/favicon-180.png",
+      "source": "glob_00_adapta_plataforma",
+      "source_path": "brand/tess/favicon-180.png",
+      "bytes": 8092,
+      "sha256": "a05f3981eca3006bab045776c225011c4bd60bd14d507bd8ddba75e8bf7800fb"
+    },
+    {
+      "path": "app-kit/favicon-192.png",
+      "source": "glob_00_adapta_plataforma",
+      "source_path": "brand/tess/favicon-192.png",
+      "bytes": 8628,
+      "sha256": "34924741cc08b548cdc7bff5dd2cbf407ffae8e939ceffb7a0aa7fd8dbd4798e"
+    },
+    {
+      "path": "app-kit/favicon-32.png",
+      "source": "glob_00_adapta_plataforma",
+      "source_path": "brand/tess/favicon-32.png",
+      "bytes": 1271,
+      "sha256": "832cb30815520671215f5478a59487b15a247bfd6177da20f8d050202ae946b1"
+    },
+    {
+      "path": "app-kit/favicon-512.png",
+      "source": "glob_00_adapta_plataforma",
+      "source_path": "brand/tess/favicon-512.png",
+      "bytes": 26766,
+      "sha256": "659ce394bcde52dc4781fb6e2ebc2317dedcdd6f5a72570bd1c13dad0b60fc5b"
+    },
+    {
+      "path": "app-kit/header-dark.png",
+      "source": "glob_00_adapta_plataforma",
+      "source_path": "brand/tess/header-dark.png",
+      "bytes": 9113,
+      "sha256": "492202ba25dd5e3c7c0d36a052a4f2d438098ad0b766383c55f4038d92445468"
+    },
+    {
+      "path": "app-kit/header-light.png",
+      "source": "glob_00_adapta_plataforma",
+      "source_path": "brand/tess/header-light.png",
+      "bytes": 8964,
+      "sha256": "ce17df99bc272d0154a00a5a0b8cfcd89f2daab69ff8307d2111b58a2b36ac31"
+    },
+    {
+      "path": "app-kit/kit.yaml",
+      "source": "glob_00_adapta_plataforma",
+      "source_path": "brand/tess/kit.yaml",
+      "bytes": 2617,
+      "sha256": "017acf778ccf7775d8c6fd068fd8c269c380ea8f775af00b23f798c35358ddd3"
+    },
+    {
+      "path": "app-kit/og-tess.png",
+      "source": "glob_00_adapta_plataforma",
+      "source_path": "brand/tess/og-tess.png",
+      "bytes": 145661,
+      "sha256": "fecca080adf7c8727487179c27457ca2577222cdec5b0972ac513ec928ff5797"
+    },
+    {
+      "path": "app-kit/README.md",
+      "source": "glob_00_adapta_plataforma",
+      "source_path": "brand/tess/README.md",
+      "bytes": 1773,
+      "sha256": "1b0390f2bbc9ab619119591e1a251eab792c016ef98acba4c6d3b279162dd1bd"
+    },
+    {
+      "path": "app-kit/source/badge.html",
+      "source": "glob_00_adapta_plataforma",
+      "source_path": "brand/tess/source/badge.html",
+      "bytes": 764,
+      "sha256": "47a6c936bdad61839bf650dba3516696f30e1d747a765bb5157e19a00d478713"
+    },
+    {
+      "path": "app-kit/source/folha.png",
+      "source": "glob_00_adapta_plataforma",
+      "source_path": "brand/tess/source/folha.png",
+      "bytes": 4171,
+      "sha256": "64ac259fd844fa05557688061db13427a947212cf5b8d4b882a0c61f2ae03632"
+    },
+    {
+      "path": "app-kit/source/lockup.html",
+      "source": "glob_00_adapta_plataforma",
+      "source_path": "brand/tess/source/lockup.html",
+      "bytes": 780,
+      "sha256": "e328743ffff59a43365a7de5519023a8f86389178a5313cf2e3e77ca8a0499de"
+    },
+    {
+      "path": "app-kit/source/logo.png",
+      "source": "glob_00_adapta_plataforma",
+      "source_path": "brand/tess/source/logo.png",
+      "bytes": 107562,
+      "sha256": "38f0c7e965532a45e73e557bbf461cf34d784740b65eedd49fa25ecb58b47742"
+    },
+    {
+      "path": "app.css",
+      "source": "glob_00_templates",
+      "source_path": "_core/brands/tess/app.css",
+      "bytes": 6179,
+      "sha256": "6f12a64990957f0d6c586e975e118e593fce3f7b45979d208eab3a0aa7270fa2"
+    },
+    {
+      "path": "DESIGN.md",
+      "source": "glob_00_templates",
+      "source_path": "_core/brands/tess/DESIGN.md",
+      "bytes": 18027,
+      "sha256": "11b8a90a79582c4d3836879ebf69e22fb231ca2f2dc3933d778744920bf0359c"
+    },
+    {
+      "path": "fonts/jetbrains-mono-400-latin.woff2",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/jetbrains-mono-400-latin.woff2",
+      "bytes": 31340,
+      "sha256": "2c32b9b3ee358c119e210f6f5195f9bd34894d78a785ff2e95d60e718e400af4"
+    },
+    {
+      "path": "fonts/jetbrains-mono-500-latin.woff2",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/jetbrains-mono-500-latin.woff2",
+      "bytes": 31340,
+      "sha256": "2c32b9b3ee358c119e210f6f5195f9bd34894d78a785ff2e95d60e718e400af4"
+    },
+    {
+      "path": "fonts/jetbrains-mono-700-latin.woff2",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/jetbrains-mono-700-latin.woff2",
+      "bytes": 31340,
+      "sha256": "2c32b9b3ee358c119e210f6f5195f9bd34894d78a785ff2e95d60e718e400af4"
+    },
+    {
+      "path": "fonts/jetbrains-mono.css",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/jetbrains-mono.css",
+      "bytes": 492,
+      "sha256": "55f9eceaad4b6e51d56b50c1fd74e4709f253e5c5979a3721e8cdb13d398e78e"
+    },
+    {
+      "path": "fonts/OFL-JetBrainsMono.txt",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/OFL-JetBrainsMono.txt",
+      "bytes": 4399,
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+    },
+    {
+      "path": "fonts/OFL-Poppins.txt",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/OFL-Poppins.txt",
+      "bytes": 4385,
+      "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573"
+    },
+    {
+      "path": "fonts/poppins-400-latin-ext.woff2",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/poppins-400-latin-ext.woff2",
+      "bytes": 5640,
+      "sha256": "1fae5e73d2788ee1dea1d76eca3a9f157a0386de6be8c280d076a53a64c358a1"
+    },
+    {
+      "path": "fonts/poppins-400-latin.woff2",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/poppins-400-latin.woff2",
+      "bytes": 7900,
+      "sha256": "3dc5d0c52428fe1696264907a1054ebbaac07f8cbe45832c105f819c2ae397c0"
+    },
+    {
+      "path": "fonts/poppins-500-latin-ext.woff2",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/poppins-500-latin-ext.woff2",
+      "bytes": 5496,
+      "sha256": "f8f0c28661c88edbcee022a4a80657619e8931af8c2a47c28e230307e2af30e5"
+    },
+    {
+      "path": "fonts/poppins-500-latin.woff2",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/poppins-500-latin.woff2",
+      "bytes": 7740,
+      "sha256": "289e0afc8be731a86822349e54557296f145926496bd2138db1bac0db77f77a2"
+    },
+    {
+      "path": "fonts/poppins-600-latin-ext.woff2",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/poppins-600-latin-ext.woff2",
+      "bytes": 5552,
+      "sha256": "72efc6a32cfd37c557108628cffa01153c480c3d4cde556744406e50b9d8e9f7"
+    },
+    {
+      "path": "fonts/poppins-600-latin.woff2",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/poppins-600-latin.woff2",
+      "bytes": 7992,
+      "sha256": "872e862918591a9e824dc03ed92f05729435ffbb8ebbb10eff7eda26592b1798"
+    },
+    {
+      "path": "fonts/poppins-700-latin-ext.woff2",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/poppins-700-latin-ext.woff2",
+      "bytes": 5448,
+      "sha256": "2477683a4b1200680780a759cc1b93b816410362dc5f4c74ebfeafa212bcb74d"
+    },
+    {
+      "path": "fonts/poppins-700-latin.woff2",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/poppins-700-latin.woff2",
+      "bytes": 7848,
+      "sha256": "197a3cbd7290c242c5c765268cdd69a9a39867fdc80cd13071f243a81c56fb76"
+    },
+    {
+      "path": "fonts/poppins-800-latin-ext.woff2",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/poppins-800-latin-ext.woff2",
+      "bytes": 5484,
+      "sha256": "db859b9cbc7a91707aeb8829f8e9df1d21b6354dac9481b89c4186bb23c842df"
+    },
+    {
+      "path": "fonts/poppins-800-latin.woff2",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/poppins-800-latin.woff2",
+      "bytes": 7816,
+      "sha256": "4ef5511d8e7b39ae3f98ffed14d6071d7914e0c145fee5a79bb43aa962ff0fc4"
+    },
+    {
+      "path": "fonts/poppins.css",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/poppins.css",
+      "bytes": 1540,
+      "sha256": "c645377cc79d17cd93f2d3b2a5cff721910a2e0b53835abc2ca125df5e1381c2"
+    },
+    {
+      "path": "fonts/README.md",
+      "source": "glob_00_templates",
+      "source_path": "_core/assets/tess/fonts/README.md",
+      "bytes": 883,
+      "sha256": "684a5eac6d7824b15e288fff59f1a4e0b709dde23be7d192b9328983f5eb8b84"
+    },
+    {
+      "path": "PADRAO_MARCA_APPS.md",
+      "source": "glob_00_adapta_plataforma",
+      "source_path": "docs/PADRAO_MARCA_APPS.md",
+      "bytes": 6543,
+      "sha256": "751645084970f70e618a3ffb1e1dcf854187abd5dccee3a9ccf829f3c0b9ab18"
+    },
+    {
+      "path": "tailwind.preset.cjs",
+      "source": "glob_00_templates",
+      "source_path": "_core/brands/tess/tailwind.preset.cjs",
+      "bytes": 3938,
+      "sha256": "14793fb0cbc519876667519820f28f22371704b155c581530c7af970a725f634"
+    },
+    {
+      "path": "templates/docx/_styles_reference.docx",
+      "source": "glob_00_templates",
+      "source_path": "docx/tess/_styles_reference.docx",
+      "bytes": 37227,
+      "sha256": "f66118a79e65dd3979173347e0c8bdf2f94011776b78ead8174debba1d4d33b5"
+    },
+    {
+      "path": "templates/docx/ata.docx",
+      "source": "glob_00_templates",
+      "source_path": "docx/tess/ata.docx",
+      "bytes": 38483,
+      "sha256": "5fb1591a4d3f73d42811b0f8ce2c1895dda362bb1b94a0e958f1d7497b9825c5"
+    },
+    {
+      "path": "templates/docx/ata.dotx",
+      "source": "glob_00_templates",
+      "source_path": "docx/tess/ata.dotx",
+      "bytes": 38488,
+      "sha256": "a107006fbfb34fab1a7da983eae0c8fba933a6c423daa9fd859fe3cba0cf3162"
+    },
+    {
+      "path": "templates/docx/dossie.docx",
+      "source": "glob_00_templates",
+      "source_path": "docx/tess/dossie.docx",
+      "bytes": 38545,
+      "sha256": "895111ddba3c41ba3f91f2021b1c70b6cb5e2f394599c323cb44a360fb3a74ea"
+    },
+    {
+      "path": "templates/docx/dossie.dotx",
+      "source": "glob_00_templates",
+      "source_path": "docx/tess/dossie.dotx",
+      "bytes": 38550,
+      "sha256": "db71d07e54c076671a985b4d66d4586ad931c29eca47e9d48a52e40b25cb7100"
+    },
+    {
+      "path": "templates/docx/manual.docx",
+      "source": "glob_00_templates",
+      "source_path": "docx/tess/manual.docx",
+      "bytes": 38515,
+      "sha256": "72e534e70a45aae5ee984bc86b7d9d8b19d905a05196449889a65c1572a9bb77"
+    },
+    {
+      "path": "templates/docx/manual.dotx",
+      "source": "glob_00_templates",
+      "source_path": "docx/tess/manual.dotx",
+      "bytes": 38520,
+      "sha256": "10f1dd22e0e40181c3705c6f77eb1a83c3773717c56de9fcd2b2c8d5399f66c1"
+    },
+    {
+      "path": "templates/docx/proposta.docx",
+      "source": "glob_00_templates",
+      "source_path": "docx/tess/proposta.docx",
+      "bytes": 38551,
+      "sha256": "f8a47b2c5bbb88918ee44f7698417338dfb3c0e09e61383cca42ed7c4d641555"
+    },
+    {
+      "path": "templates/docx/proposta.dotx",
+      "source": "glob_00_templates",
+      "source_path": "docx/tess/proposta.dotx",
+      "bytes": 38556,
+      "sha256": "5e2088d89298a35be075bc36204f17a8e427b9e9b50428ab894b01286f5dfb79"
+    },
+    {
+      "path": "templates/docx/relatorio_geral.docx",
+      "source": "glob_00_templates",
+      "source_path": "docx/tess/relatorio_geral.docx",
+      "bytes": 38566,
+      "sha256": "e3361370388f6951b3759a20e50299dbc0de354929159e8448c05800824ca322"
+    },
+    {
+      "path": "templates/docx/relatorio_geral.dotx",
+      "source": "glob_00_templates",
+      "source_path": "docx/tess/relatorio_geral.dotx",
+      "bytes": 38571,
+      "sha256": "5f77a8ae71a2d4197072e85671c1fb5f50fe45d1bff8e55f3b84dbf40af1377b"
+    },
+    {
+      "path": "templates/html/documento.html",
+      "source": "glob_00_templates",
+      "source_path": "html/tess/documento.html",
+      "bytes": 186220,
+      "sha256": "6e222138fcf3048b59bea6b383e482ae706ce4f9effc49dc4ab9681edc5f12d8"
+    },
+    {
+      "path": "templates/pptx/apresentacao.pdf",
+      "source": "glob_00_templates",
+      "source_path": "pptx/tess/apresentacao.pdf",
+      "bytes": 41852,
+      "sha256": "2972aa51c9bfca31f8221622aa1cd2f030662157043f6df85d81be4f3d512418"
+    },
+    {
+      "path": "templates/pptx/apresentacao.pptx",
+      "source": "glob_00_templates",
+      "source_path": "pptx/tess/apresentacao.pptx",
+      "bytes": 37604,
+      "sha256": "b4a0a7f53969cc05601c199d2049ae4b5e91e8710607055174d42857e6e7f041"
+    },
+    {
+      "path": "templates/xlsx/planilha.xlsx",
+      "source": "glob_00_templates",
+      "source_path": "xlsx/tess/planilha.xlsx",
+      "bytes": 7254,
+      "sha256": "e311c7ad2f24a9b076e58b06e3ca2256fc723ef173374488e25cad489144e003"
+    },
+    {
+      "path": "tess.json",
+      "source": "glob_00_templates",
+      "source_path": "_core/tokens/tess.json",
+      "bytes": 13187,
+      "sha256": "9a709dfbb73a0814aec5c053f742d640617c487122f2909cc7daeb317339730b"
+    },
+    {
+      "path": "tokens.css",
+      "source": "glob_00_templates",
+      "source_path": "_core/brands/tess/tokens.css",
+      "bytes": 3082,
+      "sha256": "bd92949162110fdddb150b76ef60e9738530236f43139d677236b7b0b0c5fd67"
+    }
+  ]
+}

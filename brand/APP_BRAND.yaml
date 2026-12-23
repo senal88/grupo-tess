@@ -1,0 +1,61 @@
+# SSOT do kit de marca obrigatório dos apps entregues pela Adapta.
+# Regra: nenhum app publicado pode conter ativo, texto ou selo do Skip; todo app
+# recebe favicon, logo superior esquerdo, badge inferior direito e og:image do kit
+# da própria marca. Padrão em docs/PADRAO_MARCA_APPS.md. Consumido por
+# scripts/app_brand.py, scripts/app_ciclo.py e scripts/validate_hub.py.
+schema: adapta.app_brand.v1
+dono: glob_00_adapta_plataforma
+atualizado_em: "2026-11-13"
+
+politica:
+  kit_obrigatorio: true
+  slots:
+    favicon: "link rel=icon e apple-touch-icon em public/brand/, servidos do próprio app"
+    header: "imagem do kit no canto superior esquerdo, dentro de um link para /"
+    badge: "imagem do kit no canto inferior direito, dentro de um link para o site da marca"
+    og: "og:image, og:title e og:description com ativo do app, nunca o default do Skip"
+    meta: "title, description e theme-color próprios; lang pt-BR"
+  marcacao:
+    header: 'data-brand="header"'
+    badge: 'data-brand="badge"'
+  componentes:
+    - src/components/brand/BrandHeader.tsx
+    - src/components/brand/BrandBadge.tsx
+  assets_no_app: public/brand/
+
+# Lista única do que nunca pode sobrar. app_ciclo.py deriva daqui os padrões do
+# gate de produção e os hashes dos ativos default.
+proibido:
+  textos:
+    - "Um incrível projeto do Skip"
+    - "Projeto gerado usando Skip"
+    - "palavra1, palavra2, palavra3"
+    - "Feito com Skip"
+    - "Made with Skip"
+    - "Powered by Skip"
+    - "Skip Cloud"
+  padroes:
+    - 'goskip\.dev/skip\.js'
+    - 'name="author" content="Skip'
+    - '/og-image\.png'
+    - 'placeholder\.svg'
+    - '\bskip\.png\b'
+    - '\.skip\.config\.json'
+  nomes:
+    - skip.png
+    - placeholder.svg
+    - favicon.svg
+    - favicon.ico
+    - .skip.config.json
+  hashes:
+    favicon.ico: "7084cbc769760dfc13d55e6c62e5fb7fcc665a62a7b6c814ec555045b435f5cb"
+    favicon.svg: "63523edc085c0e1fa600317e6b96000456dac95a545da2177bd4c35180620e01"
+    og-image.png: "6fa221b9bb224501fd6bcc2e17a1fa02ab7d3c4d1652c9bde838707f2c7d2b5c"
+    placeholder.svg: "456ca101af0b430ac7a4575f13f44b0c4544275ca8b9ae855e0fa1beaa0f540b"
+    skip.png: "03c618fa93166559331ae20cf512f903b77a1f643e9186c4d03f041be029d9a0"
+
+kits:
+  tess: brand/tess/kit.yaml
+
+# slug → kit: manifests/ECOSYSTEM.yaml#apps (campo kit). App ativo sem kit aparece como ATUALIZAR no
+# make app, com a instrução de registrar o kit da própria marca.

@@ -1,0 +1,35 @@
+# Kit de marca do app — TESS. Dono dos ativos e dos metadados de marca.
+# Consumido por manifests/APP_BRAND.yaml e scripts/app_brand.py. Não editar à mão o hash sem refazer o ativo.
+schema: adapta.brand_kit.v1
+id: tess
+nome: TESS
+descricao: Contabilidade Estratégica
+site: https://tessdigital.com.br
+fonte:
+  logo: https://tessdigital.com.br/wp-content/uploads/2023/04/logo-tess-1800-x-750-px.png
+  folha: https://tessdigital.com.br/wp-content/uploads/2023/04/folhaTess.png
+  favicon_do_site: https://tessdigital.com.br/wp-content/uploads/2023/04/folhaTess.png
+meta:
+  title_suffix: " · TESS"
+  description: "Soluções em contabilidade, finanças e educação para empresas e famílias."
+  theme_color: "#202020"
+# Tema de app: ponteiros para o dono do padrão visual (SYSTEM §13). A cor não mora aqui.
+# Caminhos relativos a $PROJECTS_ROOT. O install copia `fonte` para `destino`; o check confere byte a byte.
+tema:
+  fonte: templates/glob_00_templates/_core/brands/tess/app.css
+  token: templates/glob_00_templates/_core/tokens/tess.json
+  destino: src/styles/tess_theme.css
+links:
+  header: "/"
+  badge: "https://tessdigital.com.br"
+  badge_label: "TESS — tessdigital.com.br"
+assets:
+  favicon-32:   {file: favicon-32.png,   papel: "link rel=icon 32x32",       sha256: "832cb30815520671215f5478a59487b15a247bfd6177da20f8d050202ae946b1"}
+  favicon-180:  {file: favicon-180.png,  papel: "apple-touch-icon 180x180",  sha256: "a05f3981eca3006bab045776c225011c4bd60bd14d507bd8ddba75e8bf7800fb"}
+  favicon-192:  {file: favicon-192.png,  papel: "icon 192x192 (Android)",     sha256: "34924741cc08b548cdc7bff5dd2cbf407ffae8e939ceffb7a0aa7fd8dbd4798e"}
+  favicon-512:  {file: favicon-512.png,  papel: "icon 512x512 (PWA)",         sha256: "659ce394bcde52dc4781fb6e2ebc2317dedcdd6f5a72570bd1c13dad0b60fc5b"}
+  header-light: {file: header-light.png, papel: "logo superior esquerdo (UI escura)", sha256: "ce17df99bc272d0154a00a5a0b8cfcd89f2daab69ff8307d2111b58a2b36ac31"}
+  header-dark:  {file: header-dark.png,  papel: "logo superior esquerdo (UI clara)",  sha256: "492202ba25dd5e3c7c0d36a052a4f2d438098ad0b766383c55f4038d92445468"}
+  badge-light:  {file: badge-light.png,  papel: "badge inferior direito (UI escura)", sha256: "d67bfdaf278eb37a3e64c3d1e68bf4412754f8e1a6ccf08666e5b9141d661a92"}
+  badge-dark:   {file: badge-dark.png,   papel: "badge inferior direito (UI clara)",  sha256: "979871d8eaaf6c63e80df2c34ec58a8dc43569cd47fe2325bd87e1393f83622e"}
+  og:           {file: og-tess.png,      papel: "og:image padrão",             sha256: "fecca080adf7c8727487179c27457ca2577222cdec5b0972ac513ec928ff5797"}

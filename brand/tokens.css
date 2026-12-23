@@ -1,0 +1,93 @@
+/* TESS · tokens visuais · GERADO por _core/engines/derive_brand.py — não editar.
+   Dono: _core/tokens/tess.json. Norma: _core/brands/tess/DESIGN.md. */
+
+:root {
+  /* Cor */
+  --tess-black: #000000;
+  --tess-paper: #F5F5F5;
+  --tess-white: #FFFFFF;
+  --tess-ink: #1A1A1A;
+  --tess-muted: #6B6B6B;
+  --tess-line: #DADADA;
+  --tess-alert: #A33A2E;
+  --tess-alert-soft: #F3E3DF;
+  --tess-ui-ink: #111111;
+  --tess-ui-cream: #FBFAF6;
+  --tess-ui-sand: #F3F0E8;
+  --tess-ui-sand-light: #FAF8F3;
+  --tess-ui-muted: #6F6C65;
+  --tess-ui-line: #E7E1D5;
+  --tess-ui-input: #8C867A;
+  --tess-gold-leaf: #D4A52F;
+  --tess-gold-strong: #8A6812;
+  --tess-gold-tint: #FBF6E8;
+  --tess-sage: #4E6152;
+  --tess-sage-soft: #EDF1EC;
+  --tess-sage-mid: #6E8170;
+  --tess-slate: #56646F;
+  --tess-slate-soft: #ECEFF2;
+  --tess-slate-mid: #6C7C89;
+  --tess-terracotta: #A65C56;
+  --tess-terracotta-soft: #FCF6F4;
+  --tess-dark-base: #202020;
+  --tess-dark-card: #171717;
+  --tess-dark-raised: #262626;
+  --tess-dark-line: #2E2E2E;
+  --tess-dark-input: #7A766E;
+  --tess-dark-muted: #A8A49C;
+  --tess-gold-dark-tint: #2A2312;
+  --tess-sage-light: #90AD92;
+  --tess-sage-dark-tint: #1F2820;
+  --tess-slate-light: #98A7B3;
+  --tess-slate-dark-tint: #22272B;
+  --tess-terracotta-light: #CA7872;
+  --tess-terracotta-dark-tint: #321C1B;
+
+  /* Tipo */
+  --tess-font-display: "Poppins", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --tess-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Escala de deck: 1u = 1% da largura do slide (12.8 px em 1280) */
+  --tess-u: 1cqw;
+  --tess-display-cover: calc(var(--tess-u) * 6.875); /* 88 px */
+  --tess-display-1: calc(var(--tess-u) * 4.375); /* 56 px */
+  --tess-display-2: calc(var(--tess-u) * 3.125); /* 40 px */
+  --tess-title-3: calc(var(--tess-u) * 1.719); /* 22 px */
+  --tess-body-l: calc(var(--tess-u) * 1.328); /* 17 px */
+  --tess-body: calc(var(--tess-u) * 1.094); /* 14 px */
+  --tess-caption: calc(var(--tess-u) * 0.859); /* 11 px */
+  --tess-micro: calc(var(--tess-u) * 0.703); /* 9 px */
+  --tess-num-xl: calc(var(--tess-u) * 5.000); /* 64 px */
+  --tess-num-l: calc(var(--tess-u) * 3.125); /* 40 px */
+
+  /* Grade de deck */
+  --tess-margin-x: calc(var(--tess-u) * 5.000); /* 64 px */
+  --tess-margin-top: calc(var(--tess-u) * 4.375); /* 56 px */
+  --tess-margin-bottom: calc(var(--tess-u) * 4.062); /* 52 px */
+  --tess-gutter: calc(var(--tess-u) * 1.875); /* 24 px */
+
+  /* Raio: só o mark e o pill. Cartão não é arredondado. */
+  --tess-radius-mark: 0.55rem;
+  --tess-radius-pill: 999px;
+}
+
+.tess-surface {
+  background: var(--tess-paper);
+  color: var(--tess-ink);
+  font-family: var(--tess-font-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tess-mono {
+  font-family: var(--tess-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
